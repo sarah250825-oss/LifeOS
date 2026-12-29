@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="本地优先的私人人生管理系统：战略、行动、复盘。">
+  <title>人生管理系统</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- 在样式加载前套用上次选择的主题，避免深色模式下闪一下白屏 -->
+  <script>try{var t=localStorage.getItem('lifeos.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 左侧栏（宽屏）；窄屏改用底部导航 -->
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img src="assets/icon.svg" width="36" height="36" alt="">
+      <div>
+        <strong>人生管理系统</strong>
+        <small>Life OS</small>
+      </div>
+    </div>
+    <nav id="nav" class="nav" aria-label="主导航"></nav>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <h1 id="page-title" class="top-title">指挥中心</h1>
+      <div class="top-actions">
+        <button type="button" id="btn-search" class="top-btn" aria-label="全局搜索">
+          <span class="top-glyph" aria-hidden="true">⌕</span>
+          <span class="top-btn-label">全局搜索</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" id="btn-quick" class="top-btn top-btn-primary" aria-label="快速新增">
+          <span class="top-glyph" aria-hidden="true">＋</span>
+          <span class="top-btn-label">快速新增</span>
+        </button>
+        <button type="button" id="btn-theme" class="top-btn top-btn-icon" aria-label="切换深色 / 浅色模式">◐</button>
+        <a id="backup-chip" class="backup-chip" href="#/settings"></a>
+        <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <!-- 顶部提示条（备份提醒、存储异常等），由 app.js 动态填充 -->
+    <div id="banners" class="banners"></div>
+
+    <!-- 各页面渲染到这里 -->
+    <main id="page" class="container"></main>
+  </div>
+</div>
+
+<nav id="bottom-nav" class="bottom-nav" aria-label="主导航（手机）"></nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 脚本顺序有依赖：core → ui → app → 共用组件 → 各页面 → boot。不使用 ES Module，双击打开才不会被拦截。 -->
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+<script src="views/shared.js"></script>
+<script src="views/command.js"></script>
+<script src="views/strategy.js"></script>
+<script src="views/review.js"></script>
+<script src="views/settings.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
